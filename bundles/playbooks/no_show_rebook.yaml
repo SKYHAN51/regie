@@ -1,0 +1,17 @@
+playbook: no_show_rebook
+trigger:
+  on: state_change
+  to: DORMANT
+  where: "reason == 'no_show'"
+steps:
+  - wait: 2h
+  - action: message
+    channel: whatsapp
+    goal: "rebook the missed appointment; offer next available slot"
+    gate: inherit
+  - wait: 24h
+    skip_if: "state in [BOOKED, RESPONDED]"
+  - action: voice_call
+    goal: "friendly rebooking call"
+    gate: force_gate
+stop_when: "state in [BOOKED, WON, LOST]"

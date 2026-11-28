@@ -1,0 +1,10 @@
+playbook: new_lead_response
+trigger:
+  on: state_change
+  to: NEW
+steps:
+  - action: message
+    channel: whatsapp
+    goal: "answer the new inbound promptly in brand voice and move toward a booking"
+    gate: inherit
+stop_when: "state in [BOOKED, LOST]"

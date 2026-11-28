@@ -1,0 +1,11 @@
+playbook: dormant_reactivation
+trigger:
+  on: state_change
+  to: DORMANT
+steps:
+  - wait: 720h
+  - action: message
+    channel: whatsapp
+    goal: "re-engage a past customer with a friendly check-in and a reason to return"
+    gate: force_gate
+stop_when: "state in [RESPONDED, BOOKED, WON, LOST]"

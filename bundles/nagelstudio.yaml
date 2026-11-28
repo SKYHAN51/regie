@@ -1,0 +1,34 @@
+id: nagelstudio
+name: "Nagelstudio / Beauty"
+locale: nl-NL
+knowledge:
+  services:
+    - { name: "Manicure", price: 30, duration_min: 45 }
+    - { name: "Gellak", price: 40, duration_min: 60 }
+    - { name: "Pedicure", price: 45, duration_min: 60 }
+  hours: "ma-za 10:00-19:00"
+  faqs:
+    - { q: "Kan ik zonder afspraak langskomen?", a: "Alleen op afspraak, zodat je nooit hoeft te wachten." }
+    - { q: "Hoe lang blijft gellak zitten?", a: "Gemiddeld 2 tot 3 weken." }
+  policies:
+    - "Geen prijzen beloven buiten de lijst."
+    - "Nooit medisch advies over huid/nagels; verwijs naar de specialist."
+voice:
+  tone: "vriendelijk, verzorgd, persoonlijk; je-vorm"
+  language: nl
+  sample_messages:
+    - "Hoi! Je gellak-afspraak van vrijdag 15:30 staat genoteerd. Tot dan ✨"
+channels:
+  - { type: whatsapp, number_ref: "env:NAGELSTUDIO_WA" }
+  - { type: missed_call, forward_ref: "env:NAGELSTUDIO_LINE" }
+compliance_profile:
+  region: EU
+  consent_required: true
+  retention_days: 365
+  default_gates: [reactivate, propose_booking]
+playbooks:
+  - no_show_rebook
+  - dormant_reactivation
+  - new_lead_response
+value_defaults:
+  average_ticket: 38

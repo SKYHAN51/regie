@@ -1,0 +1,9 @@
+# Vercel CLI does not read .gitignore: keep scratch, media, tests and docs out of CLI deploys.
+# bundles/ stays: the server reads bundles/*.yaml at runtime. Every rule is anchored with "/".
+/_reference
+/supabase/.temp
+/tests
+/docs
+/coverage
+.env*
+!.env.example

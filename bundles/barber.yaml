@@ -1,0 +1,32 @@
+id: barber
+name: "Kapper / Barbershop"
+locale: nl-NL
+knowledge:
+  services:
+    - { name: "Knippen", price: 25, duration_min: 30 }
+    - { name: "Baard", price: 15, duration_min: 20 }
+  hours: "di-za 09:00-18:00"
+  faqs:
+    - { q: "Lopen jullie op afspraak?", a: "Ja, uitsluitend op afspraak." }
+  policies:
+    - "Geen prijzen beloven buiten de lijst."
+    - "Nooit medisch/juridisch advies."
+voice:
+  tone: "warm, kort, informeel-beleefd; u-vorm"
+  language: nl
+  sample_messages:
+    - "Hey! Je afspraak van morgen 14:00 staat genoteerd. Tot dan 👋"
+channels:
+  - { type: whatsapp, number_ref: "env:BARBER_WA" }
+  - { type: missed_call, forward_ref: "env:BARBER_LINE" }
+compliance_profile:
+  region: EU
+  consent_required: true
+  retention_days: 180
+  default_gates: [reactivate]
+playbooks:
+  - no_show_rebook
+  - dormant_reactivation
+  - new_lead_response
+value_defaults:
+  average_ticket: 25
